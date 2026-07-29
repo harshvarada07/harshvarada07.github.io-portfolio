@@ -51,7 +51,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         });
     });
 });
-// Gmail Web Client Form Submission
+// Smart Form Submission (Mail app on mobile, Gmail web on desktop)
 const contactForm = document.getElementById('contact-form');
 
 contactForm.addEventListener('submit', (e) => {
@@ -64,9 +64,17 @@ contactForm.addEventListener('submit', (e) => {
     const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
     
-    // Open Gmail web compose window in a new tab
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=harshvarada03@gmail.com&su=${subject}&body=${body}`;
-    window.open(gmailUrl, '_blank');
+    // Check if the user is on a mobile device
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+        // Open native email app on mobile (Gmail app, Apple Mail, etc.)
+        window.location.href = `mailto:harshvarada03@gmail.com?subject=${subject}&body=${body}`;
+    } else {
+        // Open Gmail web compose window in a new tab on desktop
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=harshvarada03@gmail.com&su=${subject}&body=${body}`;
+        window.open(gmailUrl, '_blank');
+    }
     
     // Reset form after sending
     contactForm.reset();
