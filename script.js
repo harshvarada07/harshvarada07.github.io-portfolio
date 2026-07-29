@@ -1,5 +1,5 @@
 // Typing Effect for Role
-const roleText = "Support Analyst | Integration Specialist";
+const roleText = "Support Analyst | EDI";
 const typeSpeed = 80;
 let i = 0;
 
