@@ -51,33 +51,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         });
     });
 });
-
-// Form Submission Simulation
+// Gmail Web Client Form Submission
 const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
 
 contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
-    // Animate button
-    const btn = contactForm.querySelector('button');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<span>Sending...</span> <i class="bx bx-loader-alt bx-spin"></i>';
-    btn.disabled = true;
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
     
-    // Simulate network request
-    setTimeout(() => {
-        contactForm.reset();
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-        
-        formStatus.classList.remove('hidden');
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            formStatus.classList.add('hidden');
-        }, 5000);
-    }, 1500);
+    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    
+    // Open Gmail web compose window in a new tab
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=harshvarada03@gmail.com&su=${subject}&body=${body}`;
+    window.open(gmailUrl, '_blank');
+    
+    // Reset form after sending
+    contactForm.reset();
 });
 
 // Intersection Observer for Scroll Animations
