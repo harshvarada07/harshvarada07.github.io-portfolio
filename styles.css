@@ -38,7 +38,7 @@ html {
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-main);
-    background-image: linear-gradient(rgba(11, 15, 25, 0.4), rgba(11, 15, 25, 0.4)), url('assets/my-photo.jpg');
+    background-image: linear-gradient(rgba(11, 15, 25, 0.4), rgba(11, 15, 25, 0.4)), url('C:\Users\harsh\.gemini\antigravity\scratch\harsh-varada-portfolio\assets\my-photo.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
